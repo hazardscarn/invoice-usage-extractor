@@ -1,0 +1,7 @@
+docling
+pymupdf
+google-generativeai
+google-adk>=2.1.0
+streamlit
+plotly
+pandas
