@@ -19,3 +19,9 @@ PDF_RENDER_SCALE = 3.0    # PyMuPDF render scale for chart crops
 ADK_APP_NAME = "bill_usage_extractor"
 ADK_USER_ID = "demo_user"
 ADK_SESSION_ID = "demo_session"
+
+# Docling — local model cache path (avoids HuggingFace download on every cold start)
+DOCLING_MODELS_PATH = os.getenv(
+    "DOCLING_MODELS_PATH",
+    os.path.join(os.path.expanduser("~"), ".cache", "huggingface", "hub")
+)

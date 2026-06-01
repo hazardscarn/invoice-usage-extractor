@@ -6,7 +6,7 @@ from google.adk.runners import Runner
 from agent.config import GEMINI_MODEL, GEMINI_API_KEY, ADK_APP_NAME, ADK_USER_ID
 from agent.schemas import BillExtractionResult
 from agent.prompts import ROOT_AGENT_PROMPT
-from agent.tools import identify_usage_charts, extract_chart_data
+from agent.tools import process_pdf_document, identify_usage_charts, extract_chart_data
 
 # ADK's LlmAgent resolves Gemini models via GOOGLE_API_KEY in the environment.
 # Ensure it's set even if the caller only defined GEMINI_API_KEY.
@@ -20,26 +20,22 @@ bill_agent = LlmAgent(
     name="bill_usage_extractor",
     model=GEMINI_MODEL,
     instruction=ROOT_AGENT_PROMPT,
-    tools=[identify_usage_charts, extract_chart_data],
+    tools=[process_pdf_document, identify_usage_charts, extract_chart_data],
     output_schema=BillExtractionResult,
 )
 
-
+root_agent = bill_agent  # required by `adk web` CLI discovery
 # ── Session service ──────────────────────────────────────────────────────────
 session_service = InMemorySessionService()
 
 
 # ── Main entry point (called from Streamlit or CLI) ──────────────────────────
-async def run_extraction(
-    markdown: str,
-    candidate_images: list[bytes],
-) -> tuple[BillExtractionResult, list[bytes]]:
+async def run_extraction(pdf_path: str) -> tuple[BillExtractionResult, list[bytes]]:
     """
-    Run the bill extraction agent.
-    Returns (BillExtractionResult, confirmed_chart_images)
+    Run the full bill extraction pipeline via the agent.
+    The agent calls process_pdf_document, identify_usage_charts, and extract_chart_data.
+    Returns (BillExtractionResult, confirmed_chart_images).
     """
-
-    # unique session per run so repeated uploads don't collide in InMemorySessionService
     import uuid
     session_id = str(uuid.uuid4())
 
@@ -47,10 +43,7 @@ async def run_extraction(
         app_name=ADK_APP_NAME,
         user_id=ADK_USER_ID,
         session_id=session_id,
-        state={
-            "candidate_images": candidate_images,
-            "confirmed_chart_images": [],
-        },
+        state={},
     )
 
     runner = Runner(
@@ -62,7 +55,7 @@ async def run_extraction(
     from google.genai.types import Content, Part
     user_message = Content(
         role="user",
-        parts=[Part(text=f"Extract usage data from this utility bill.\n\n{markdown}")]
+        parts=[Part(text=f"Extract usage data from this utility bill PDF: {pdf_path}")]
     )
 
     final_response = None
@@ -91,6 +84,9 @@ async def run_extraction(
         user_id=ADK_USER_ID,
         session_id=session_id,
     )
-    confirmed_charts = session.state.get("confirmed_chart_images", [])
+    import base64
+    confirmed_charts = [
+        base64.b64decode(s) for s in session.state.get("confirmed_chart_images", [])
+    ]
 
     return result, confirmed_charts

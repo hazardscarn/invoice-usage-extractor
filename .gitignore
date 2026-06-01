@@ -219,3 +219,9 @@ __marimo__/
 
 notebooks/
 fix_encoding.py
+.claude/
+article
+download_docling_models.py
+docling-models/
+demos/outputs/2026-06-01T01-53_export.csv
+demos/outputs/2026-06-01T01-54_export.csv

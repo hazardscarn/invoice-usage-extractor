@@ -1,0 +1,41 @@
+pdf_file,account_number,billing_date,commodity,unit,period,usage_value
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,3/1/2023,11
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,4/1/2023,16
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,5/1/2023,19
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,6/1/2023,21.5
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,7/1/2023,28.5
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,8/1/2023,29
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,9/1/2023,26
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,10/1/2023,16.5
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,11/1/2023,16
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,12/1/2023,15
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,1/1/2024,16
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,2/1/2024,14
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",kWh,3/1/2024,16.5
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,3/1/2023,0.05
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,4/1/2023,0.05
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,5/1/2023,0.05
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,6/1/2023,0.05
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,7/1/2023,0.05
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,8/1/2023,0.05
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,9/1/2023,0.05
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,10/1/2023,0.1
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,11/1/2023,0.1
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,12/1/2023,0.15
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,1/1/2024,0.1
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,2/1/2024,0.1
+coned-sample-bill.pdf,,3/3/2024,"Electric, Gas",therms,3/1/2024,0.05
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",kWh,1/1/2025,4500000
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",kWh,2/1/2025,4200000
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",kWh,3/1/2025,1000000
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",kWh,4/1/2025,6000000
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",kWh,5/1/2025,5000000
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",kWh,6/1/2025,5800000
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",kWh,7/1/2025,8500000
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",GJ,1/1/2025,8100
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",GJ,2/1/2025,4900
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",GJ,3/1/2025,5400
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",GJ,4/1/2025,3300
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",GJ,5/1/2025,2400
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",GJ,6/1/2025,1500
+encor-commercial-bill-example.pdf,,9/12/2025,"Electricity, Natural Gas",GJ,7/1/2025,1000
